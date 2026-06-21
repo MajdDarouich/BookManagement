@@ -1,0 +1,36 @@
+@extends('layout.app')
+@section('content')
+    <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto mt-10">
+        <legend class="fieldset-legend">Page details</legend>
+        <form action="{{ route('book.store') }}" method="POST">
+        @csrf
+        <label for="title" class="label" style="color: white">Title:</label>
+        <x-c-input id="title" name="title" label="Title" required />
+
+        <label for="author" class="label" style="color: white">Author:</label>
+        <x-c-input id="author" name="author" label="Author" required />
+
+        <label for="published_year" class="label" style="color: white">Published Year:</label>
+        <x-c-input id="published_year" name="published_year" label="Published Year" required />
+
+        <label for="is_available" class="label" style="color: white">Is Available:</label>
+        <input type="hidden" name="is_available" value="0">
+        <input type="checkbox" id="is_available" name="is_available" value="1" checked class="checkbox checkbox-primary my-2"><br>
+
+
+        <x-c-button type="submit" class="mx-auto">Add Book</x-c-button>
+
+        @if ($errors->any())
+            <div class="errors">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+        
+    </form>
+        
+    </fieldset>
+@endsection
