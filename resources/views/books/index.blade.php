@@ -20,6 +20,8 @@
                 <th>Title</th>
                 <th>Author</th>
                 <th>Published Date</th>
+                <th>Color</th>
+                <th>Format</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -29,17 +31,23 @@
                     <td>{{ $book->id }}</td>
                     <td>{{ $book->title }}</td>
                     <td>{{ $book->author }}</td>
-                    <td>{{ $book->published_date }}</td>
+                    <td>{{ $book->published_year }}</td>
+                    <td>{{ $book->cover->color }}</td>
+                    <td>{{ $book->cover->format->value }}</td>
                     <td>
                         <div class="d-inline-flex align-items-center gap-2 flex-nowrap">
                             <form action="{{ route('book.edit', $book->id) }}" method="GET" class="m-0 d-inline-flex">
                                 <x-c-button type="submit" variant="warning" wrapper-class="d-inline-block p-0 m-0" class="btn-sm">Edit</x-c-button>
+                            </form>
+                            <form action="{{ route('book.review', $book->id) }}" method="GET" class="m-0 d-inline-flex">
+                                <x-c-button type="submit" variant="info" wrapper-class="d-inline-block p-0 m-0" class="btn-sm">Reviews</x-c-button>
                             </form>
                             <form action="{{ route('book.destroy', $book->id) }}" method="POST" class="m-0 d-inline-flex">
                                 @csrf
                                 @method('DELETE')
                                 <x-c-button type="submit" variant="danger" wrapper-class="d-inline-block p-0 m-0" class="btn-sm">Delete</x-c-button>
                             </form>
+                            
                         </div>
                     </td>
                 </tr>

@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\FormatStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class BookStoreRequest extends FormRequest
 {
@@ -27,6 +29,8 @@ class BookStoreRequest extends FormRequest
             'author' => ['required', 'string'],
             'published_year' => ['required', 'integer', 'min:1900', 'max:2100'],
             'is_available' => ['boolean', 'required'],
+            'color' => ['required', 'string'],
+            'format' => ["required", 'string', Rule::enum(FormatStatus::class)],
         ];
     }
 }

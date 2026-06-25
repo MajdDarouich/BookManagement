@@ -16,7 +16,7 @@ class BookController extends Controller
     {
         $search = $request->query('search');
 
-        $books = Book::query()
+        $books = Book::query()->with('cover')
             ->when($search, function ($query, $search) {
                 $query->where('title', 'like', "%{$search}%");
             })
@@ -36,6 +36,7 @@ class BookController extends Controller
     public function store(BookStoreRequest $request)
     {
         $book = Book::create($request->validated());
+        $book->cover()->create($request->only(['format', 'color']));
         return redirect()->route('book.index')->with('success', 'Book created successfully');
     }
 
@@ -53,6 +54,9 @@ class BookController extends Controller
     public function update(BookUpdateRequest $request, Book $book)
     {
         $book->update($request->validated());
+        if ($request->has('format') || $request->has('color')){
+            $book->cover()->update($request->only(['format', 'color']));
+        }
         return redirect()->route('book.index')->with('success', 'Book updated successfully');
     }
 

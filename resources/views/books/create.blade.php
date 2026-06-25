@@ -13,6 +13,17 @@
         <label for="published_year" class="label" style="color: white">Published Year:</label>
         <x-c-input id="published_year" name="published_year" label="Published Year" required />
 
+        <label for="color" class="label" style="color: white">Color:</label>
+        <x-c-input id="color" name="color" label="Color" required />
+
+        <label for="format" class="label" style="color: white">Format:</label>
+        <select id="format" name="format" class="select select-bordered" required>
+            <option value="">Select Format</option>
+            @foreach (\App\FormatStatus::cases() as $format)
+                <option value="{{ $format->value }}">{{ $format->name }}</option>
+            @endforeach
+        </select>
+
         <label for="is_available" class="label" style="color: white">Is Available:</label>
         <input type="hidden" name="is_available" value="0">
         <input type="checkbox" id="is_available" name="is_available" value="1" checked class="checkbox checkbox-primary my-2"><br>

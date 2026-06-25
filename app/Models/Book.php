@@ -13,4 +13,14 @@ class Book extends Model
         'is_available'
 
     ];
+
+    public function cover()
+    {
+        return $this->hasOne(Cover::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
 }
