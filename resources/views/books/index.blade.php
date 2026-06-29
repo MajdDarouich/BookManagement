@@ -22,6 +22,7 @@
                 <th>Published Date</th>
                 <th>Color</th>
                 <th>Format</th>
+                <th>Category</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -34,6 +35,11 @@
                     <td>{{ $book->published_year }}</td>
                     <td>{{ $book->cover->color }}</td>
                     <td>{{ $book->cover->format->value }}</td>
+                    <td>
+                        @foreach ($book->categories as $category)
+                            {{ $category->name }}@if (!$loop->last), @endif
+                        @endforeach</td>
+                            
                     <td>
                         <div class="d-inline-flex align-items-center gap-2 flex-nowrap">
                             <form action="{{ route('book.edit', $book->id) }}" method="GET" class="m-0 d-inline-flex">

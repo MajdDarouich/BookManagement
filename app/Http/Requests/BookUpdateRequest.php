@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\CategorySelection;
 use App\FormatStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -31,6 +32,7 @@ class BookUpdateRequest extends FormRequest
             'is_available' => ['boolean', 'sometimes'],
             'color' => ['sometimes', 'string'],
             'format' => ['sometimes', 'string', Rule::enum(FormatStatus::class)],
+            'category' => ['sometimes', 'array'],
         ];
     }
 }

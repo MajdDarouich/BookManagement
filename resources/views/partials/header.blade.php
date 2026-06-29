@@ -16,6 +16,7 @@
   <div class="navbar-center hidden lg:flex">
     <ul class="menu menu-horizontal px-1">
       <li><a href="{{ route('book.index') }}">Books</a></li>
+      <li><a href="{{ route('category.index') }}">Categories</a></li>
     </ul>
   </div>
   <div class="navbar-end">

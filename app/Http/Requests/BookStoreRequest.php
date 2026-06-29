@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\CategorySelection;
 use App\FormatStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -30,7 +31,8 @@ class BookStoreRequest extends FormRequest
             'published_year' => ['required', 'integer', 'min:1900', 'max:2100'],
             'is_available' => ['boolean', 'required'],
             'color' => ['required', 'string'],
-            'format' => ["required", 'string', Rule::enum(FormatStatus::class)],
+            'format' => ["required", 'string', Rule::enum(FormatStatus::class)],// the name of the key in the request should match the name of the attribute sent in the http request, in this case, 'format' is the key in the request and 'format' is the attribute in the model
+            'category' => ['required', 'array']
         ];
     }
 }

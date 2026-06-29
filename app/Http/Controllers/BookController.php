@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\FormatStatus;
 use App\Http\Requests\BookStoreRequest;
 use App\Http\Requests\BookUpdateRequest;
 use App\Models\Book;
+use App\Models\Category;
+use App\Models\Cover;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
@@ -27,7 +30,8 @@ class BookController extends Controller
 
     public function create()
     {
-        return view('books.create');
+        $categories = Category::all();
+        return view('books.create', compact('categories'));
     }
 
     /**
@@ -35,9 +39,20 @@ class BookController extends Controller
      */
     public function store(BookStoreRequest $request)
     {
+        
         $book = Book::create($request->validated());
-        $book->cover()->create($request->only(['format', 'color']));
+
+        $book->cover()->create([
+            'format' => $request->enum('format', FormatStatus::class),
+            'color' => $request->input('color'),
+        ]);
+
+        $book->categories()->attach($request->input('category', []));
+
+
         return redirect()->route('book.index')->with('success', 'Book created successfully');
+
+        
     }
 
     /**
@@ -45,7 +60,9 @@ class BookController extends Controller
      */
     public function edit(Book $book)
     {
-        return view('books.edit', compact('book'));
+        // return $book;
+        $categories = Category::all();
+        return view('books.edit', compact('book', 'categories'));
     }
 
     /**
@@ -57,6 +74,7 @@ class BookController extends Controller
         if ($request->has('format') || $request->has('color')){
             $book->cover()->update($request->only(['format', 'color']));
         }
+        $book->categories()->sync($request->input('category'));
         return redirect()->route('book.index')->with('success', 'Book updated successfully');
     }
 
@@ -69,3 +87,5 @@ class BookController extends Controller
         return redirect()->route('book.index')->with('success', 'Book deleted successfully');
     }
 }
+
+

@@ -1,7 +1,7 @@
 @extends('layout.app')
 @section('content')
     <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto mt-10">
-        <legend class="fieldset-legend">Page details</legend>
+        <legend class="fieldset-legend">Update a Book</legend>
         <form action="{{ route('book.update', $book->id) }}" method="POST">
         @csrf
         @method('PUT')
@@ -21,15 +21,24 @@
         <select id="format" name="format" class="select select-bordered" required>
             <option value="">Select Format</option>
             @foreach (\App\FormatStatus::cases() as $format)
-                <option value="{{ $format->value }}">{{ $format->name }}</option>
+                <option value="{{ $format->value }}" {{ $book->cover->format->value == $format->value ? 'selected' : '' }}>{{ $format->name }}</option>
             @endforeach
         </select>
+
+        
 
         <label for="is_available" class="label" style="color: white">Is Available:</label>
         <input type="hidden" name="is_available" value="0">
         <input type="checkbox" id="is_available" name="is_available" value="1" {{ $book->is_available ? 'checked' : '' }} class="checkbox checkbox-primary my-2"><br>
 
-        
+        <label class="mb-3">Categories</label>
+        <div class="space-y-2">
+            <select multiple name="category[]" class="select my-2">
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" {{ $book->categories->contains($category->id) ? 'selected' : '' }} >{{ $category->name }}</option>
+                @endforeach
+            </select>
+        </div>
 
 
         <x-c-button type="submit" class="mx-auto">Update Book</x-c-button>
